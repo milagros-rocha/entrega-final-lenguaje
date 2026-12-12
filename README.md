@@ -1,76 +1,74 @@
-# Proyecto Final Lenguajes 2025  
-## Integrantes
--Testa Fiorella.
--Rocha Milagros.
+# Análisis de películas (TMDB) con pandas y API con FastAPI
 
-Este proyecto trabaja con el dataset TMDB 5000 Movies, realizando un análisis para estudiar diferentes características del cine, como rating, presupuesto, etc.
+Proyecto final de la materia Lenguajes (2025), hecho en equipo por **Fiorella Testa** y **Milagros Rocha**.
 
-El proceso incluye: lectura e inspección del dataset, limpieza y preparación de datos, desarrollo de cuatro ejes de análisis, generación de gráficos y archivos CSV, y la construcción de una mini-API que permite consultar los resultados.
+Analizamos el dataset [TMDB 5000 Movies](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata) para responder cuatro preguntas sobre el cine, y construimos una API que expone los resultados en JSON y en un dashboard web.
 
-La API y el análisis se encuentran conectados: el notebook genera los CSV y la API los expone mediante endpoints y un dashboard.
+## Qué hace
 
-Requisitos
-- Python 3.10+ 
+1. **Limpieza y preparación de datos** con pandas: lectura e inspección del dataset, tratamiento de valores faltantes y armado de las columnas necesarias para el análisis.
+2. **Cuatro ejes de análisis**, cada uno con su gráfico y su archivo CSV de resultados:
 
-## Cómo ejecutar el notebook
-1. Abrir VS Code o Jupyter. (O cualquier entorno compatible con Jupyter Notebook)
-2. Abrir `analisis.ipynb`.
-3. Ejecutar las celdas con Run All.
+   | Eje | Pregunta | Gráfico |
+   |---|---|---|
+   | Presupuesto y rating | ¿Las películas más caras tienen mejor puntaje? | `grafico_presupuesto_vs_rating.png` |
+   | Duración por década | ¿Cómo cambió la duración de las películas con el tiempo? | `grafico_duracion_por_decada.png` |
+   | ROI por género | ¿Qué géneros rinden más en relación con lo que cuestan? | `grafico_roi_por_genero.png` |
+   | Directores y rating | ¿Qué directores tienen los mejores puntajes? | `grafico_directores_rating.png` |
 
-Los gráficos y CSV se generan automáticamente en la carpeta del proyecto.
+3. **API con FastAPI** que lee esos resultados y los ofrece de tres formas: un dashboard en el navegador, endpoints JSON y descarga de los CSV.
 
-Ejecutar el notebook antes de levantar la API, ya que la API utiliza esos CSV/PNG.
----
+![ROI por género](grafico_roi_por_genero.png)
 
-## Cómo ejecutar la API  
-El archivo `app.py` levanta una API local con FastAPI.
+## Tecnologías
 
-Instalar dependencias:
+Python 3.10+ · pandas · NumPy · Matplotlib · Seaborn · FastAPI · Uvicorn · Jupyter
+
+## Cómo ejecutarlo
+
+```bash
+git clone https://github.com/miligithubb/entrega-final-lenguaje.git
+cd entrega-final-lenguaje
 pip install -r requirements.txt
+```
 
-Ejecutar la API
-Desde la terminal ubicada en la carpeta del proyecto:
+**1. Correr el análisis.** Abrir `analisis.ipynb` en VS Code o Jupyter y ejecutar todas las celdas (*Run All*). Esto genera los gráficos y los CSV en la carpeta del proyecto. Hay que hacerlo antes de levantar la API, porque la API usa esos archivos.
+
+**2. Levantar la API.**
+
+```bash
 python app.py
+```
 
-Luego abrir el navegador (si no se abre solo):
-http://127.0.0.1:8000
+Después abrir <http://127.0.0.1:8000> (se abre solo en la mayoría de los casos). Ahí se ve el dashboard con una vista previa de los datos, los gráficos y los enlaces de descarga.
 
-En esa dirección se muestra el dashboard con:
-* vista previa de datos,
-* gráficos en base64,
-* enlaces de descarga de los CSV.
-* endpoints JSON para consultar los resultados.
+## Endpoints
 
----
+| Método | Ruta | Qué devuelve |
+|---|---|---|
+| GET | `/` | Dashboard |
+| GET | `/api/presupuesto_rating` | Resultados en JSON |
+| GET | `/api/duracion_decadas` | Resultados en JSON |
+| GET | `/api/roi_genero` | Resultados en JSON |
+| GET | `/api/directores_rating` | Resultados en JSON |
+| GET | `/descargar/presupuesto_rating` | CSV |
+| GET | `/descargar/duracion_decadas` | CSV |
+| GET | `/descargar/roi_genero` | CSV |
+| GET | `/descargar/directores_rating` | CSV |
 
-## Endpoints disponibles
+## Estructura
 
-Homepage:
-GET /
+```
+analisis.ipynb      Notebook con la limpieza y los cuatro ejes de análisis
+analisis.py         El análisis como script de Python
+app.py              API y dashboard (FastAPI)
+datos/              Dataset original (TMDB 5000)
+result_*.csv        Resultados de cada eje
+grafico_*.png       Gráficos de cada eje
+informe/            Informe académico final (PDF)
+```
 
-Descarga de CSV:
-GET /descargar/presupuesto_rating
-GET /descargar/duracion_decadas
-GET /descargar/roi_genero
-GET /descargar/directores_rating
+## Notas
 
-Endpoints JSON del análisis:
-GET /api/presupuesto_rating
-GET /api/duracion_decadas
-GET /api/roi_genero
-GET /api/directores_rating
-
-## Notas 
-
-* Los cuatro ejes analíticos y sus gráficos están en el notebook.
-* La API utiliza los CSV generados por el análisis.
-* El dashboard sirve para visualizar resultados de forma rápida.
-* Todo el proyecto se ejecuta de manera local.
-
-
-
-
-
-
-
-
+- El informe completo está en `informe/informe_academico_final.pdf`.
+- Todo el proyecto corre de manera local.
