@@ -27,7 +27,7 @@ Python 3.10+ · pandas · NumPy · Matplotlib · Seaborn · FastAPI · Uvicorn �
 ## Cómo ejecutarlo
 
 ```bash
-git clone https://github.com/miligithubb/entrega-final-lenguaje.git
+git clone https://github.com/milagros-rocha/entrega-final-lenguaje.git
 cd entrega-final-lenguaje
 pip install -r requirements.txt
 ```
